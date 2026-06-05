@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>通信OCC工班终端密码台账</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#e5eaf2;
+      --primary:#2557d6;--primary2:#eef4ff;--danger:#b42318;--ok:#067647;--shadow:0 12px 32px rgba(16,24,40,.08);
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .app{max-width:980px;margin:0 auto;padding:16px 14px 90px}.top{position:sticky;top:0;z-index:20;background:rgba(245,247,251,.92);backdrop-filter:blur(12px);padding:14px 14px 10px;margin:0 -14px 8px;border-bottom:1px solid rgba(229,234,242,.7)}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#2557d6,#22a6f2);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 10px 24px rgba(37,87,214,.22)}
+    h1{font-size:20px;margin:0}.subtitle{font-size:12px;color:var(--muted);margin-top:4px}.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(180deg,#eef4ff 0%,#f5f7fb 50%,#fff 100%)}
+    .login-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+    label{display:block;font-size:13px;color:#344054;margin:14px 0 7px}.input{width:100%;height:46px;border:1px solid #d0d5dd;border-radius:14px;padding:0 14px;font-size:15px;outline:none;background:#fff}.input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,87,214,.1)}
+    .btn{border:0;border-radius:14px;background:var(--primary);color:#fff;height:46px;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer}.btn.ghost{background:#fff;color:#344054;border:1px solid #d0d5dd}.btn.small{height:34px;border-radius:10px;font-size:13px;padding:0 12px}.login .btn{width:100%;margin-top:18px}.msg{font-size:13px;margin-top:12px;color:var(--danger);min-height:18px}.hidden{display:none!important}
+    .search-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);margin:14px 0}.search-row{display:flex;gap:10px}.search-row .input{height:44px}.chips{display:flex;gap:8px;overflow:auto;padding-top:12px}.chip{white-space:nowrap;border:1px solid #d0d5dd;background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;color:#344054}.chip.active{background:var(--primary2);border-color:#84adff;color:#1849a9;font-weight:700}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px}.stat b{font-size:20px}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    .section-title{display:flex;justify-content:space-between;align-items:end;margin:18px 2px 10px}.section-title h2{font-size:16px;margin:0}.count{color:var(--muted);font-size:12px}
+    .terminal-card{background:#fff;border:1px solid var(--line);border-radius:22px;margin:12px 0;box-shadow:0 8px 22px rgba(16,24,40,.05);overflow:hidden}.terminal-head{padding:15px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.terminal-title{font-weight:800;font-size:16px}.terminal-meta{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.45}.tag{display:inline-flex;align-items:center;height:26px;border-radius:999px;background:#ecfdf3;color:#067647;padding:0 9px;font-size:12px;font-weight:700;white-space:nowrap}.tag.gray{background:#f2f4f7;color:#475467}.accounts{padding:4px 12px 12px}.account{padding:12px 2px;border-bottom:1px dashed #e4e7ec}.account:last-child{border-bottom:0}.account-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.account-name{font-weight:700}.account-note{font-size:12px;color:var(--muted);margin-top:3px}.kv{display:grid;grid-template-columns:62px 1fr auto;gap:6px;align-items:center;margin-top:10px;font-size:14px}.k{color:var(--muted)}.v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f8fafc;border:1px solid #eef2f6;border-radius:10px;padding:8px 10px;overflow:auto}.copy{border:0;background:#eef4ff;color:#1849a9;border-radius:10px;height:34px;padding:0 10px;font-weight:700}.footerbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px}.footerbar .inner{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.warning{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:16px;padding:11px 12px;font-size:13px;line-height:1.45;margin-top:12px}
+    @media(max-width:560px){.app{padding:12px 12px 86px}.top{padding:12px 12px 10px;margin:0 -12px 8px}h1{font-size:18px}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:10px}.stat b{font-size:17px}.terminal-head{padding:14px}.kv{grid-template-columns:54px 1fr auto}.btn-text{display:none}.logo{width:38px;height:38px;border-radius:13px}}
+  </style>
+</head>
+<body>
+  <main id="loginView" class="login">
+    <section class="login-card">
+      <div class="brand"><div class="logo">OCC</div><div><h1>通信OCC密码台账</h1><div class="subtitle">仅限通信OCC工班内部人员演示登录</div></div></div>
+      <label>姓名</label><input id="loginName" class="input" placeholder="请输入姓名，如：刘正升" autocomplete="off" />
+      <label>工号</label><input id="loginId" class="input" placeholder="请输入工号" autocomplete="off" inputmode="numeric" />
+      <button class="btn" onclick="login()">进入系统</button>
+      <div id="loginMsg" class="msg"></div>
+      <div class="warning">提示：这是纯前端演示版。真实密码不建议明文放在 GitHub Pages，正式使用应接入后端、数据库加密和权限审计。</div>
+    </section>
+  </main>
+
+  <main id="appView" class="app hidden">
+    <div class="top">
+      <div class="brand"><div class="logo">OCC</div><div><h1>通信OCC工班终端密码台账</h1><div class="subtitle" id="welcome">移动端快速检索 · 账号密码集中查询</div></div></div>
+    </div>
+    <section class="search-card">
+      <div class="search-row"><input id="q" class="input" placeholder="搜索终端名称、系统、账号、用途、IP、密码关键词..." oninput="render()" /><button class="btn small ghost" onclick="clearSearch()">清空</button></div>
+      <div class="chips" id="chips"></div>
+    </section>
+    <section class="stats"><div class="stat"><b id="terminalCount">0</b><span>终端/服务器</span></div><div class="stat"><b id="accountCount">0</b><span>账号记录</span></div><div class="stat"><b id="resultCount">0</b><span>当前结果</span></div></section>
+    <div class="section-title"><h2>密码记录</h2><span class="count" id="countText"></span></div>
+    <section id="list"></section>
+  </main>
+  <div id="footer" class="footerbar hidden"><div class="inner"><span>通信OCC工班内部资料</span><button class="btn small ghost" onclick="logout()">退出</button></div></div>
+
+<script>
+const employees = [
+  ['刘正升','06016114'],['钱新宁','06001885'],['段文滨','06001852'],['卢姗','6017514'],['朱晓群','06017227'],['焦梦宸','06001862'],['李文越','06014355'],['刘洋','06014725'],['姜海涛','06013707'],['崔晓琳','06000688'],['张资苛','6017637'],['宋子轩','6017429']
+];
+const categories = ['全部','网管终端','服务器','PIS系统','无线系统','传输系统','视频监控','办公终端'];
+let activeCategory = '全部';
+const data = [
+ {cat:'网管终端', name:'OCC通信网管终端-01', ip:'10.36.12.21', location:'OCC网管室A位', owner:'通信OCC工班', accounts:[
+  {system:'Windows开机登录', user:'occ_admin', pass:'Occ@2026!A01', note:'终端本地管理员'},
+  {system:'综合网管平台', user:'occ_monitor', pass:'NetMonitor#526', note:'日常告警查看'},
+  {system:'堡垒机入口', user:'occ-liulan', pass:'Bastion@0601', note:'远程访问服务器'}]},
+ {cat:'PIS系统', name:'PIS操作终端-中心站', ip:'10.36.20.18', location:'控制中心PIS席位', owner:'PIS维护', accounts:[
+  {system:'Windows开机登录', user:'pis_user', pass:'PisStart@2026', note:'普通操作账号'},
+  {system:'PIS播控软件', user:'dispatcher', pass:'PIS-Ctrl-8899', note:'节目发布与应急信息'},
+  {system:'数据库只读账号', user:'pis_readonly', pass:'ReadOnly@Pis01', note:'查询播放日志'}]},
+ {cat:'服务器', name:'集中告警应用服务器', ip:'10.36.30.8', location:'通信设备机房2柜', owner:'集中告警', accounts:[
+  {system:'Linux SSH', user:'alarmadmin', pass:'Alarm@Linux2026', note:'运维登录'},
+  {system:'Tomcat管理后台', user:'tomcat', pass:'Tomcat#8080', note:'服务重启与日志查看'},
+  {system:'MySQL数据库', user:'alarm_db', pass:'Db_Alarm@3306', note:'告警数据查询'}]},
+ {cat:'无线系统', name:'无线调度台维护终端', ip:'10.36.44.16', location:'OCC无线席位', owner:'无线专业', accounts:[
+  {system:'Windows开机登录', user:'radio_occ', pass:'Radio@7788', note:'调度台维护'},
+  {system:'无线综合网管', user:'radio_view', pass:'Wireless#2026', note:'基站状态查询'},
+  {system:'录音查询软件', user:'record_q', pass:'Record@0601', note:'调度录音检索'}]},
+ {cat:'传输系统', name:'传输网管终端-OTN', ip:'10.36.55.23', location:'OCC传输维护席', owner:'传输专业', accounts:[
+  {system:'Windows开机登录', user:'otn_user', pass:'OTN@start526', note:'终端登录'},
+  {system:'OTN网管客户端', user:'otn_admin', pass:'OtnClient#963', note:'电路与告警查询'},
+  {system:'备份共享目录', user:'backup_otn', pass:'Backup@OTN01', note:'配置备份文件'}]},
+ {cat:'视频监控', name:'CCTV平台客户端', ip:'10.36.66.31', location:'OCC视频席位', owner:'CCTV维护', accounts:[
+  {system:'Windows开机登录', user:'cctv_user', pass:'Cctv@2026', note:'视频客户端终端'},
+  {system:'视频综合平台', user:'cctv_operator', pass:'Video#Center88', note:'实时预览与回放'},
+  {system:'NVR管理页面', user:'nvr_admin', pass:'Nvr@Manage01', note:'录像机状态查看'}]},
+ {cat:'办公终端', name:'工班资料管理电脑', ip:'10.36.88.12', location:'通信OCC工班办公室', owner:'资料台账', accounts:[
+  {system:'Windows开机登录', user:'occ_doc', pass:'Doc@Occ2026', note:'资料管理'},
+  {system:'共享文件夹', user:'occ_share', pass:'Share#0601', note:'台账与检修记录'},
+  {system:'打印机管理', user:'print_admin', pass:'Print@8848', note:'打印队列维护'}]}
+];
+function login(){const n=document.getElementById('loginName').value.trim();const id=document.getElementById('loginId').value.trim();const ok=employees.some(e=>e[0]===n&&e[1]===id);if(!ok){document.getElementById('loginMsg').textContent='姓名或工号不匹配，请核对后再试。';return} sessionStorage.setItem('occUser',n);showApp(n)}
+function showApp(n){document.getElementById('loginView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');document.getElementById('footer').classList.remove('hidden');document.getElementById('welcome').textContent=`${n}，欢迎使用 · 移动端快速检索 · 账号密码集中查询`;renderChips();render()}
+function logout(){sessionStorage.removeItem('occUser');location.reload()}
+function renderChips(){document.getElementById('chips').innerHTML=categories.map(c=>`<button class="chip ${c===activeCategory?'active':''}" onclick="activeCategory='${c}';renderChips();render()">${c}</button>`).join('')}
+function matchRecord(item,q){const s=[item.cat,item.name,item.ip,item.location,item.owner,...item.accounts.flatMap(a=>[a.system,a.user,a.pass,a.note])].join(' ').toLowerCase();return !q||s.includes(q)}
+function render(){const q=document.getElementById('q').value.trim().toLowerCase();let rows=data.filter(d=>(activeCategory==='全部'||d.cat===activeCategory)&&matchRecord(d,q));document.getElementById('terminalCount').textContent=data.length;document.getElementById('accountCount').textContent=data.reduce((a,b)=>a+b.accounts.length,0);document.getElementById('resultCount').textContent=rows.length;document.getElementById('countText').textContent=`共 ${rows.length} 条终端结果`;
+ document.getElementById('list').innerHTML=rows.length?rows.map(item=>`<article class="terminal-card"><div class="terminal-head"><div><div class="terminal-title">${item.name}</div><div class="terminal-meta">${item.location} · IP：${item.ip}<br>责任范围：${item.owner}</div></div><span class="tag">${item.cat}</span></div><div class="accounts">${item.accounts.map(a=>`<div class="account"><div class="account-top"><div><div class="account-name">${a.system}</div><div class="account-note">${a.note}</div></div><span class="tag gray">账号</span></div><div class="kv"><span class="k">用户名</span><span class="v">${a.user}</span><button class="copy" onclick="copyText('${a.user}')">复制</button></div><div class="kv"><span class="k">密码</span><span class="v">${a.pass}</span><button class="copy" onclick="copyText('${a.pass}')">复制</button></div></div>`).join('')}</div></article>`).join(''):'<div class="terminal-card" style="padding:22px;text-align:center;color:#667085">没有匹配结果，请更换关键词。</div>'}
+function clearSearch(){document.getElementById('q').value='';render()} function copyText(t){navigator.clipboard&&navigator.clipboard.writeText(t)}
+const saved=sessionStorage.getItem('occUser'); if(saved) showApp(saved);
+</script>
+</body>
+</html>
